@@ -120,14 +120,16 @@ your space, then find the space's room ID with the "List Rooms" API on the same 
    steps and calls Python 3.12 by its full path, so update that path if yours is different.
 2. In **Manage Jenkins > Plugins**, make sure these are installed: Git, GitHub, Pipeline,
    Credentials Binding.
-3. In **Manage Jenkins > Credentials**, add two **Secret text** credentials:
+3. In **Manage Jenkins > Credentials**, add three **Secret text** credentials:
 
    | Credential ID | Secret |
    |---|---|
    | `webex-token` | The Webex bot access token |
    | `webex-room-id` | The Webex room ID |
+   | `github-token` | A read-only GitHub personal access token |
 
    `GITHUB_REPO` is already set to `MokaLatte3/WatchmanCI` inside the `Jenkinsfile`.
+   All three credentials must exist, or the notify step is skipped.
 4. Create the job: **New Item > Pipeline**, name it `watchman-ci`.
    - **Build Triggers:** tick **GitHub hook trigger for GITScm polling**.
    - **Pipeline:** Definition **Pipeline script from SCM**, SCM **Git**, repository URL
@@ -167,5 +169,3 @@ WatchmanCI/
     |-- test_notify.py
     '-- test_integration.py   End-to-end run with every network call mocked
 ```
-
-
